@@ -12,15 +12,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Unpack
-        run: unzip -q LiquidTab-302.zip
+        run: unzip -q InstaGlass.zip
       - name: Accept Android licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - name: Build
-        working-directory: LiquidTab-3.0.2
-        run: |
-          sed -i 's/\r$//' gradlew
-          bash ./gradlew :app:assembleRelease --stacktrace
+        working-directory: InstaGlass
+        run: bash ./gradlew :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: LiquidTab-apk
-          path: LiquidTab-3.0.2/app/build/outputs/apk/release/*.apk
+          name: InstaGlass-apk
+          path: InstaGlass/app/build/outputs/apk/debug/*.apk
